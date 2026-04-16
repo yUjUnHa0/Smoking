@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}首页 - 香烟管理系统{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>欢迎使用香烟管理系统</h1>
+
+    <div class="stats-cards">
+        <div class="card">
+            <h3>香烟总数</h3>
+            <p class="stat-number">{{ total_cigarettes }}</p>
+        </div>
+        <div class="card">
+            <h3>库存预警</h3>
+            <p class="stat-number warning">{{ low_stock }}</p>
+            <small>库存低于10件</small>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <a href="{% url 'cigarette_list' %}" class="btn btn-primary">管理香烟</a>
+        <a href="{% url 'cigarette_create' %}" class="btn btn-success">添加香烟</a>
+    </div>
+</div>
+{% endblock %}
